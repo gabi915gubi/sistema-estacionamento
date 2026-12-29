@@ -1,134 +1,96 @@
-# 🚗 Sistema de Estacionamento em Python
+# ParkControl — Sistema de Gestão de Estacionamento
 
-Sistema de controle de estacionamento com interface gráfica, banco de dados SQLite e geração de relatório em PDF.
+Aplicação desktop em Python, Tkinter e SQLite para controlar entradas, saídas, vagas, movimentações e relatórios de um estacionamento.
 
----
+## Etapa 3 — Dashboard operacional
 
-## ⚙️ Funcionalidades
+A interface foi reorganizada para se aproximar da referência visual definida para o ParkControl, mantendo o banco de dados e as regras de negócio existentes.
 
-✔ Registrar entrada de veículos (placa)
-✔ Registrar saída com cálculo automático do valor
-✔ Listar todos os registros no sistema
-✔ Atualizar placa de um registro pelo ID
-✔ Excluir registro pelo ID
-✔ Gerar relatório completo em PDF
+- Menu lateral com Dashboard, Veículos, Entrada, Saída, Relatórios e Configurações.
+- Cabeçalho com identidade ParkControl, imagem de garagem industrial e data/horário locais.
+- Indicadores calculados a partir dos registros reais: veículos no pátio, entradas do dia, saídas do dia e arrecadação do dia.
+- Mapa esquemático interativo, com vagas identificadas por código e setor.
+- Seleção de vaga ocupada para consultar placa, posição, entrada e registro.
+- Atalhos do mapa para preparar uma entrada em vaga livre ou uma saída de veículo estacionado.
+- Movimentações recentes derivadas dos registros reais. O painel não cria movimentações demonstrativas.
+- Tela Veículos com histórico, busca, localização no mapa, atualização de placa e exclusão de registros encerrados.
+- Tela Configurações para cadastrar vagas e vincular registros antigos ainda sem posição.
+- Tela Relatórios para gerar o PDF do histórico.
+- Ícones oficiais Font Awesome Free 6.7.2, empacotados localmente para funcionar sem internet; a cor é aplicada pela interface e não há emojis usados como ícones.
+- O símbolo de veículo no mapa usa o pictograma externo `car-top-view` (vista superior), com tamanho ampliado e suavização por renderização em escala 4x. Cada placa recebe uma cor de carroceria pseudoaleatória e estável: o mesmo veículo conserva sua cor ao redesenhar o mapa e ao reiniciar a aplicação.
+- Os SVGs originais, arquivos de licença e aviso de atribuição estão em `assets/icons/`.
 
----
+Quando o banco estiver vazio, os indicadores aparecem zerados e a lista de movimentações mostra que ainda não há registros. Nenhum veículo fictício é inserido no banco.
 
-## 💰 Cálculo do valor
+## Mapa e configuração física
 
-O sistema calcula automaticamente o valor com base no tempo de permanência:
+A planta organiza as vagas pelos campos `setor`, `linha` e `coluna` cadastrados no SQLite. Ela é esquemática: não representa automaticamente as dimensões arquitetônicas do local. Antes de usar a posição como referência física, cadastre os setores e as posições de acordo com o desenho real do estacionamento.
 
-* Valor por hora: **R$ 5,00**
-* Cobrança mínima: **1 hora**
-* Arredondamento para cima
-  (ex: 1h10min = 2 horas)
+A seleção de uma vaga ocupada exibe as informações do veículo. A seleção de uma vaga livre permite abrir a tela de Entrada com a vaga previamente escolhida. A saída libera a posição conforme as regras de negócio existentes.
 
----
+## Estrutura do projeto
 
-## 🗄 Banco de Dados
-
-O sistema utiliza SQLite com a tabela:
-
-**estacionamento**
-
-* id (INTEGER, chave primária)
-* placa (TEXT)
-* data (TEXT)
-* entrada (TEXT)
-* saida (TEXT)
-* valor (REAL)
-* status (TEXT → Dentro / Fora)
-
----
-
-## 🖥 Interface do Sistema
-
-O sistema possui 4 abas:
-
-### 🔹 Entrada
-
-* Registrar veículo pela placa
-
-### 🔹 Listar
-
-* Exibir todos os registros
-* Gerar relatório em PDF
-
-### 🔹 Atualizar / Excluir
-
-* Atualizar placa pelo ID
-* Excluir registro pelo ID
-
-### 🔹 Saída
-
-* Registrar saída e calcular valor automaticamente
-
----
-
-## 📄 Relatório em PDF
-
-O sistema gera automaticamente o arquivo:
-
-`relatorio_estacionamento.pdf`
-
-Contendo:
-
-* ID
-* Placa
-* Data
-* Horário de entrada
-* Horário de saída
-* Valor pago
-* Status (Dentro / Fora)
-
----
-
-## 🛠 Tecnologias utilizadas
-
-* Python
-* SQLite (`sqlite3`)
-* Tkinter (`tkinter`)
-* ReportLab (`reportlab`)
-
----
-
-## ▶️ Como executar o projeto
-
-### 1. Instalar dependência
-
-```bash
-pip install reportlab
+```text
+sistema-estacionamento/
+├── estacionamento.py
+├── database.py
+├── services.py
+├── reports.py
+├── estacionamento.db       # banco local, não deve ser substituído por um ZIP de atualização
+├── requirements.txt
+├── assets/
+│   ├── garage_header.png
+│   └── icons/
+│       ├── svg/             # fontes vetoriais originais Font Awesome Free
+│       ├── png/             # versões locais para Tkinter
+│       └── THIRD_PARTY_NOTICES.txt
+└── tests/
+    └── test_services.py
 ```
 
-### 2. Executar o sistema
+## Ícones e atribuição
 
-```bash
-python estacionamento.py
+O ParkControl utiliza pictogramas do Font Awesome Free 6.7.2, de Fonticons, Inc. Os arquivos SVG originais mantêm os comentários de atribuição e os avisos de licença. A arte dos ícones é distribuída sob Creative Commons Attribution 4.0 International (CC BY 4.0). Consulte `assets/icons/THIRD_PARTY_NOTICES.txt` e `assets/icons/FONT_AWESOME_LICENSE.txt`.
+
+## Instalação e execução no Windows
+
+Abra o PowerShell na pasta que contém `estacionamento.py` e execute:
+
+```powershell
+python -m pip install -r .\requirements.txt
+python .\estacionamento.py
 ```
 
----
+## Testes
 
-## 📁 Estrutura do projeto
+Os testes usam bancos temporários e não alteram `estacionamento.db`:
 
-* `estacionamento.py` → código principal
-* `estacionamento.db` → banco de dados (criado automaticamente)
-* `relatorio_estacionamento.pdf` → relatório gerado
+```powershell
+python -m unittest discover -s .\tests -p "test_*.py" -v
+```
 
----
+## Banco de dados e segurança dos dados
 
-## 🎯 Objetivo
+O banco `estacionamento.db` fica na mesma pasta de `estacionamento.py`. Ele não é distribuído nos pacotes de atualização. Antes de substituir arquivos da aplicação, feche a janela do ParkControl e faça uma cópia de segurança do banco.
 
-Projeto desenvolvido para prática de:
+A interface desta etapa não exige migração adicional do esquema. `database.py`, `services.py` e `reports.py` continuam responsáveis pela persistência, regras de entrada/saída e PDF.
 
-* CRUD (Create, Read, Update, Delete)
-* Banco de dados com SQLite
-* Interface gráfica com Tkinter
-* Manipulação de datas e horários
-* Geração de relatórios em PDF
+## Regras de negócio mantidas
 
----
+- Placas são normalizadas e validadas nos formatos brasileiro antigo e Mercosul.
+- Uma placa não pode ter duas entradas ativas.
+- Uma vaga não pode ser ocupada por dois veículos simultaneamente.
+- A entrada exige uma vaga livre e válida.
+- A saída grava data e horário, calcula a cobrança e libera a vaga.
+- A cobrança mantém R$ 5,00 por hora, mínimo de uma hora e arredondamento para cima.
+- Registros ativos não podem ser excluídos; a saída deve ser registrada primeiro.
+- Registros antigos ativos sem vaga podem ser vinculados em Configurações.
 
-## 👨‍💻 Autor
 
-Desenvolvido por **Hélio Castro** 🚀
+## Ajuste visual dos indicadores (Etapa 7)
+
+Os ícones dos cartões superiores (veículos no pátio, entradas, saídas e arrecadação)
+foram atualizados a partir dos SVGs originais do Font Awesome Free, rasterizados em
+1024 × 1024 px e exibidos em 44 × 44 px. Isso melhora a definição em escalas de tela
+maiores do Windows. Não altera banco de dados, regras de negócio nem a ilustração
+dos veículos dentro do mapa.
