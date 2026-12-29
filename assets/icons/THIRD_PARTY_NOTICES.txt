@@ -1,0 +1,16 @@
+Third-party icon assets
+
+Font Awesome Free 6.7.2
+Copyright 2024 Fonticons, Inc.
+Website: https://fontawesome.com
+License for SVG icon artwork: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The original SVG files are retained in assets/icons/svg with their embedded attribution comments.
+The PNG files in assets/icons/png are rasterized recolorable copies of those SVG icons.
+
+ParkControl Car Top View artwork
+Source: custom image asset generated for ParkControl on 2026-12-29.
+The PNG is stored locally at assets/icons/png/car-top-view.png.
+The renderer applies deterministic body-paint colors per normalized vehicle plate
+while retaining the original dark glass, tires, lights and body shading.

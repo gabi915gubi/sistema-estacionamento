@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+estacionamento.db
+estacionamento.db-shm
+estacionamento.db-wal
+relatorio_estacionamento.pdf
+
+# Arquivos locais e backups
+*.db
+*.db-*
+*.bak*
+backup*/
+assets.bak*/
+.pytest_cache/
+.coverage

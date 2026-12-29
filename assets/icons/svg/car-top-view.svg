@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ParkControl vehicle artwork
+  The application renderer uses the high-resolution transparent PNG at
+  ../png/car-top-view.png so the body can be tinted while windows, lights,
+  tires and details keep their original shading.
+  Source artwork generated specifically for ParkControl on 2026-12-29.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="690" viewBox="0 0 340 690" role="img" aria-label="Carro visto de cima">
+  <image href="../png/car-top-view.png" width="340" height="690" preserveAspectRatio="xMidYMid meet"/>
+</svg>
